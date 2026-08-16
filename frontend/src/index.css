@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* CivicConnect theme — deep ocean + aqua (not generic purple / cream) */
+@theme {
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces", Georgia, serif;
+  --color-forest: #0C2D48;
+  --color-moss: #0E7490;
+  --color-leaf: #2DD4BF;
+  --color-sand: #EEF4F7;
+  --color-ink: #0B1520;
+  --color-amber-warn: #F59E0B;
+  --color-coral: #F43F5E;
+}
+
+html, body, #root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background:
+    radial-gradient(ellipse 80% 50% at 10% -10%, rgba(45, 212, 191, 0.18), transparent 50%),
+    radial-gradient(ellipse 60% 40% at 100% 0%, rgba(14, 116, 144, 0.12), transparent 45%),
+    var(--color-sand);
+  color: var(--color-ink);
+  background-attachment: fixed;
+}
+
+.dark body,
+.dark {
+  background:
+    radial-gradient(ellipse 70% 45% at 15% 0%, rgba(14, 116, 144, 0.25), transparent 50%),
+    radial-gradient(ellipse 50% 35% at 90% 10%, rgba(45, 212, 191, 0.1), transparent 40%),
+    #070e14;
+  color: #e6f1f5;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Smooth interactive defaults */
+button, a, [role="button"] {
+  transition: transform 0.15s ease, box-shadow 0.2s ease, background-color 0.2s ease, color 0.15s ease;
+}
+
+button:active:not(:disabled),
+[role="button"]:active {
+  transform: scale(0.98);
+}
+
+.interactive-card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.2s ease;
+}
+.interactive-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 40px -16px rgba(12, 45, 72, 0.35);
+  border-color: rgba(45, 212, 191, 0.45);
+}
+
+.dark .interactive-card:hover {
+  box-shadow: 0 12px 40px -16px rgba(45, 212, 191, 0.25);
+}
+
+/* Leaflet */
+.leaflet-container {
+  font-family: var(--font-sans);
+  border-radius: 1rem;
+  z-index: 0;
+}
+
+.marker-cluster-small,
+.marker-cluster-medium,
+.marker-cluster-large {
+  background: rgba(14, 116, 144, 0.35);
+}
+.marker-cluster-small div,
+.marker-cluster-medium div,
+.marker-cluster-large div {
+  background: #0E7490;
+  color: white;
+  font-weight: 600;
+}
+
+/* Soft scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(14, 116, 144, 0.45) transparent;
+}

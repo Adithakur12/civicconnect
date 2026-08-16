@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    container_name: civicconnect-db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: civicconnect
+    ports:
+      - "5432:5432"
+    volumes:
+      - civicconnect_pg:/var/lib/postgresql/data
+
+volumes:
+  civicconnect_pg:
